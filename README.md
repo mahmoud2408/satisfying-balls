@@ -1,11 +1,18 @@
 # Satisfying Balls simulation
 
-A desktop animation in which physics-driven balls trace paths and interact with arcs. Pygame handles the display and Pymunk handles bodies and collisions.
+A Pygame animation in which two simulated balls leave colored trails and interact with rotating arcs. Pymunk calculates collisions. Passing through a gap scores a point, clears that arc, and spawns another.
 
-## Use
+## Run locally
 
-The entry point is [tiktok.py](tiktok.py). Use a desktop Python environment with Pygame and a Pymunk release providing `Space.add_collision_handler`. The repository does not pin these dependencies.
+Use Python 3.12 and a desktop display.
 
-## Scope
+```sh
+python -m pip install -r requirements.txt
+python tiktok.py
+```
 
-The animation is an experiment rather than a deterministic physics benchmark. The tracked video is an existing demonstration.
+Close the window to quit. The starting arc rotation is randomized between runs.
+
+## Test
+
+Install pytest and run `python -m pytest -q`. The test uses SDL's dummy drivers, moves a ball through an arc sensor, and verifies scoring and replacement. The existing video is a demonstration.

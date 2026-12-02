@@ -1,5 +1,4 @@
 import math
-import sys
 import random
 import pygame
 import pymunk
@@ -86,20 +85,20 @@ def spawn_arc(radius, ctype):
                     bt.score += 1
                     break
             space_ref.add_post_step_callback(remove_arc, id(arc), arc)
-        return False
-    handler = space.add_collision_handler(0,ctype)
-    handler.begin = on_begin
+        arb.process_collision = False
+
+    space.on_collision(0, ctype, begin=on_begin)
     arcs.append(arc)
     next_radius += RADIUS_STEP
     next_ctype += 1
     return arc
 
 def remove_arc(space_ref,key,arc):
+    for shape in arc['segments'] + [arc['sensor']]:
+        if shape in space_ref.shapes:
+            space_ref.remove(shape)
     if arc['body'] in space_ref.bodies:
         space_ref.remove(arc['body'])
-    for s in arc['segments']+[arc['sensor']]:
-        if s in space_ref.shapes:
-            space_ref.remove(s)
     if arc in arcs:
         arcs.remove(arc)
     spawn_arc(next_radius,next_ctype)
@@ -140,4 +139,3 @@ while running:
     clock.tick(FPS)
 
 pygame.quit()
-sys.exit()
